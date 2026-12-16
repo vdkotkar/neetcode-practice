@@ -18,6 +18,7 @@ func main() {
 	list.insertAtEnd(3)
 	list.insertAtStart(0)
 	list.insertAtStart(-1)
+	list.insertAtPosition(2, 6)
 	list.printList()
 }
 
@@ -27,12 +28,40 @@ func (list *LinkedList) insertAtStart(d int) {
 		next: nil,
 	}
 
-	if list.head == nil {
+	nn.next = list.head
+	list.head = nn
+}
+
+func (list *LinkedList) insertAtPosition(position int, d int) {
+	nn := &Node{
+		data: d,
+		next: nil,
+	}
+
+	if position < 1 {
+		fmt.Println("wrong poistion")
+		return
+	}
+	if position == 1 {
+		nn.next = list.head
 		list.head = nn
 	} else {
-		temp := list.head
-		list.head = nn
-		nn.next = temp
+		count := 0
+		it := list.head
+		for it != nil {
+			count++
+			if count+1 == position {
+				nn.next = it.next
+				it.next = nn
+
+				break
+			}
+			it = it.next
+		}
+		if position > count {
+			fmt.Println("wrong poistion")
+			return
+		}
 	}
 }
 
