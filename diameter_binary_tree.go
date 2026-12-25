@@ -64,7 +64,7 @@ func diameterOfTree(root *TreeNode) int {
 			maxDiameter = leftHeight + rightHeight
 		}
 
-		return 1 + max(calDiameter(node.Left), calDiameter(node.Right))
+		return 1 + max(leftHeight, rightHeight)
 	}
 
 	calDiameter(root)
